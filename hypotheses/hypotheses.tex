@@ -1,0 +1,672 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\DeclareMathOperator{\Corr}{Corr}
+\DeclareMathOperator{\sign}{sign}
+
+\title{Where Does the Leverage Effect Come From?\\
+Option Dealers in an Agent-Based Market Model\\[0.5em]
+\large Pre-registered hypotheses}
+\author{Nikolay Ushin \and Alexia Fox}
+\date{}
+
+\begin{document}
+\maketitle
+
+%--------------------------------------------------------------------
+\section{Motivation}
+
+The leverage effect is the tendency of volatility to rise more after a fall than
+after a rise of the same size; for the S\&P~500 in 2007--2016,
+$\Corr(r_t, |r_{t+1}|) = -0.134$ (Lecture~11, Table~5).
+The herding market of Kirman (1993), studied in Lecture~11, reproduces heavy
+tails and volatility clustering, but not the leverage effect (Statement~11.25).
+The reason is symmetry: the model does not change when optimists and pessimists
+are swapped, so every statistic that is odd in returns has expectation zero.
+Remark~11.26 points out that an asymmetry between rises and falls has to be
+added to the model to produce the effect.
+
+We study one such asymmetry: option dealers who are net short out-of-the-money
+puts, because investors buy these puts as protection against falls
+(Remark~11.30; G\^arleanu, Pedersen and Poteshman, 2009).
+Dealers delta-hedge their book, and a short-gamma book is positive feedback:
+dealers sell after the price falls and buy after it rises (Lecture~11,
+Section~11.9).
+The gamma of a put is largest near its strike, and for an out-of-the-money put
+the strike lies below the current price.
+So this feedback is strong after falls and weak after rises.
+The project asks whether this mechanism produces a leverage effect in an
+agent-based market, and whether it can reproduce the sign and the scale of the
+effect observed in the S\&P~500.
+
+%--------------------------------------------------------------------
+\section{The model}
+
+\paragraph{Agents.}
+The market has 200 agents of five types: herding traders ($N = 100$, 50\%),
+fundamentalists (40, 20\%), chartists (20, 10\%), noise traders (20, 10\%) and
+option dealers (20, 10\%).
+Each type makes up at least 10\% of the population, as the task requires.
+
+\paragraph{Why these shares.}
+The shares are a modelling choice, not an estimate: market data do not show
+which share of traders follows which rule.
+There are exactly $N = 100$ herding traders, as in Lecture~11.
+Their number enters the dynamics of sentiment: by Statement~11.21 the share of
+optimists $x_t$ follows a $\mathrm{Beta}(\alpha, \alpha)$ law with
+$\alpha = N\varepsilon/h$, and this result holds for large $N$.
+With the same number of herding traders as in the lecture, our estimates of
+$\varepsilon$, $h$ and $\alpha$ can be compared directly with Table~6.
+
+\paragraph{Number of agents and their weight.}
+The price depends only on the total demand of each type: for example, 40
+fundamentalists with strength $1$ and 20 fundamentalists with strength $2$ give
+the same prices.
+So the weight of each type is set by the total scale of its demand
+($a$, $T_c$, $b$, $g$, $\sigma_n$), which is calibrated or justified by theory.
+The number of agents only sets how different the agents of one type are from
+each other, and, for herding traders, the dynamics of sentiment.
+
+\paragraph{Herding traders.}
+Each of the $N$ herding traders is an optimist or a pessimist.
+A trader changes his view by rule~(11.6): on his own at rate $\varepsilon$, or by
+copying the view of a trader he meets at rate $h$.
+With $n_t$ optimists and $x_t = n_t/N$, the total demand of the crowd is
+$T_c(2x_t - 1)$, as in Section~11.7.1.
+
+\paragraph{Fundamentalists.}
+Fundamentalist $i$ holds the position $D^f_{i,t} = a_i(\log F_t - p_t)$: he buys
+when the price is below fundamental value and sells when it is above.
+This is negative feedback, which pulls the price back towards value.
+Unlike the lecture, where $F$ is constant, $\log F_t$ is a random walk with daily
+volatility $\sigma_F$; it stands for news about the value of the asset.
+The strengths $a_i$ differ across fundamentalists, and their mean $a$ sets the
+depth of the market, as in~(11.8).
+
+\paragraph{Noise traders.}
+Each day every noise trader holds a new independent position
+$D^n_t \sim \mathcal{N}(0, \sigma_n^2)$, unrelated to the price and to other
+agents.
+They are needed because of the no-trade theorem: if all traders were rational
+and traded only on information, no trade would happen at all, so real trading
+volume needs traders who do not trade on information (Section~11.3,
+Remark~11.15).
+
+\paragraph{Chartists.}
+Chartist $j$ holds the position
+$D^c_{j,t} = b \sign(p_{t-1} - p_{t-1-\tau_j})$.
+This is the rule of Section~11.3, applied to yesterday's price: he buys if the
+price rose over the last $\tau_j$ days and sells if it fell.
+This is positive feedback.
+The horizons $\tau_j$ are log-uniform between 5 and 60 trading days, from one
+week to one quarter.
+Below one week, returns tend to reverse rather than continue: Lehmann (1990)
+shows this for individual stocks, and for the S\&P~500 itself the first-order
+autocorrelation is negative (Lecture~11, Table~5).
+Trends, on the other hand, are documented at horizons of one to twelve months
+(Moskowitz, Ooi and Pedersen, 2012), and chartists with horizons beyond one
+quarter would hardly affect daily prices.
+A chartist looks only at past prices, so his position is known before the market
+clears.
+
+\paragraph{Symmetry without dealers.}
+The rules of herding traders, fundamentalists, noise traders and chartists react
+in the same way to a rise and to a fall.
+Without dealers the model therefore stays symmetric in the sense of
+Statement~11.25, and its leverage effect is zero on average.
+The dealers' book is the only source of asymmetry in the model.
+
+\paragraph{Option dealers.}
+Together, the dealers have sold one-month options (21 trading days) with a strike
+$K$ 10\% out of the money and a common expiry date $T$.
+At expiry they write new one-month options, with the strike set relative to the
+new price.
+For puts the strike is $K = 0.9\,S$; when the dealers sell calls instead (H2),
+the strike is $K = S/0.9 \approx 1.111\,S$, so that both strikes lie at the same
+log-distance from the price, $|\ln(K/S)| = \ln(1/0.9) \approx 0.105$.
+They hedge the book with the Black--Scholes delta $\Delta(e^{p_t}, T - t)$,
+computed with their volatility estimate $\hat\sigma_t$; for a put,
+$\Delta = N(d_1) - 1$, where $N(\cdot)$ is the standard normal distribution
+function (Lecture~7, Statement~7.2).
+They estimate the volatility $\hat\sigma_t$ used in the delta from past returns
+by exponential smoothing (EWMA, $\lambda = 0.94$, RiskMetrics, 1996); unlike the
+moving window of Definition~8.5, this estimate has no artificial jumps when an
+old return leaves the window.
+
+\paragraph{Clearing.}
+One step of the model is one trading day.
+The price is set by Walrasian clearing: the total demand of all agents is zero.
+Without dealers this gives the price $p_t^{\mathrm{clear}}$ in closed form.
+With dealers, their hedge depends on the price itself, and the clearing price
+solves the fixed-point equation
+\begin{equation}
+  p_t = p_t^{\mathrm{clear}} + g\,\Delta\!\left(e^{p_t}, T - t\right),
+  \label{eq:fixed-point}
+\end{equation}
+which is (11.10) with $\Delta_0 = 0$.
+Here $g$ is the size of the book relative to market depth, with $g > 0$ for a
+short book and $g < 0$ for a long book.
+
+\paragraph{Why $\Delta_0 = 0$.}
+The whole hedge position of the dealers enters the clearing, not only its change.
+So when the options are rolled, the dealers really trade, closing the old hedge
+and opening the new one, and this trade moves the price.
+
+\paragraph{Jumps.}
+If $g \max_S S\Gamma \ge 1$, equation~\eqref{eq:fixed-point} can have more than
+one root (Statement~11.27), so we need a rule for which root is the price.
+We follow the market along its branch.
+Between yesterday and today, the inputs of the equation ($p^{\mathrm{clear}}$,
+$T - t$ and $\hat\sigma$) are moved from yesterday's values to today's in 50
+small steps, and at each step we find the root starting from the previous one.
+If the branch survives all the way, the price has moved smoothly.
+If the branch disappears on some step, the market has to move to another branch,
+and the price jumps.
+We count a jump only after checking that the branch really ended at a turning
+point, where $1 - g\,S\Gamma = 0$ at the root we were following, and not because
+the numerical search lost the root.
+On roll days the strike changes all at once, so there is nothing to follow; on
+these days we take the root closest to yesterday's price.
+
+%--------------------------------------------------------------------
+\section{Design choices common to all hypotheses}
+
+\paragraph{Significance level and correction.}
+The significance level is $\alpha = 0.05$ throughout.
+There are three hypotheses, so we apply the Holm correction: without it, the
+chance of at least one false finding in three tests would be
+$1 - 0.95^3 \approx 14\%$ rather than 5\%.
+Holm sorts the p-values from smallest to largest and compares the $k$-th of them
+with $\alpha/(m - k + 1)$, that is with $\alpha/3$, $\alpha/2$ and $\alpha$; as
+soon as one comparison fails, none of the remaining hypotheses is rejected.
+We chose Holm for two reasons.
+Compared with Bonferroni, it gives the same guarantee that the chance of at least
+one false finding is at most $\alpha$, but it is more powerful, because only the
+smallest p-value has to pass the threshold $\alpha/3$.
+Compared with Benjamini--Hochberg, it controls the chance of at least one false
+finding (FWER), not the share of false findings (FDR).
+Each of our three hypotheses is a separate claim of the project, and we want
+none of them to be a false finding; control of the FDR is meant for hundreds of
+tests, not three.
+
+\paragraph{Number of runs.}
+H1 and H2 use 50 paired seeds.
+H3 uses 30 independent seeds for each value of $g$.
+The sensitivity analysis and the robustness checks use 30 paired seeds for each
+value of the parameter.
+The task requires at least 30; the principal hypothesis gets more, because it
+matters most.
+
+\paragraph{Length of a run.}
+Each run has 2300 trading days, after a burn-in of 500 days that are thrown away.
+2300 days is the length of the S\&P~500 sample in the lecture (2305 returns), so
+all statistics are comparable with the real ones.
+The burn-in lets the model forget its starting point: at the start, the views of
+the crowd are random, the dealers' volatility estimate starts at 20\%, and the
+chartists need at least 60 days of price history.
+
+\paragraph{Baseline book size.}
+The baseline book size is $g_0 = 0.07$, about half the critical size of
+Statement~11.27 ($0.07/0.145 \approx 0.48$),
+\[
+  g_{\mathrm{crit}} = \frac{\sigma\sqrt{T - t}}{\varphi(0)} = 0.145
+  \qquad \text{for } \sigma = 20\%,\ T - t = \text{one month}.
+\]
+When the dealers' volatility estimate is 20\%, a book of this size keeps the
+clearing price unique at the start of a monthly cycle.
+The threshold moves with the estimate $\hat\sigma_t$: it falls closer to expiry,
+like $\sqrt{T - t}$, and in calm periods, when $\hat\sigma_t$ is low (at
+$\hat\sigma_t = 10\%$ it is already $0.072$).
+So jumps can occur near expiry and after calm periods; this is what H3 tests.
+The main point is that $g_0$ comes from theory and is not tuned to the results.
+
+\paragraph{Normalisation.}
+The mean strength of the fundamentalists is set to $a = 1$.
+Prices depend only on the ratios of the demand scales to $a$ (as
+$\kappa = T_c/a$ in~(11.8)), so one of them can be fixed without loss of
+generality, and all other scales are measured in units of market depth.
+
+\paragraph{What is calibrated.}
+Five parameters are calibrated: $\varepsilon$ and $h$ (herding), $T_c$ (the
+position of the crowd), $\sigma_F$ (the volatility of fundamental value) and $b$
+(the strength of the chartists).
+The method is simulated moments: the parameters are chosen so that the average
+statistics of the model match the real ones.
+There are five target moments: annualised volatility, kurtosis,
+$\Corr(r_t, r_{t+1})$, $\Corr(|r_t|, |r_{t+5}|)$ and $\Corr(|r_t|, |r_{t+20}|)$.
+
+\paragraph{The leverage effect is not a target.}
+We do not fit the model to the leverage effect.
+The leverage effect is what we test, so it has to appear in the model on its own;
+if we tuned the parameters until it appeared, the test would prove nothing.
+This follows Section~11.8 of the lecture, where the model is fitted only to
+volatility and its other properties are checked as predictions.
+
+\paragraph{Which configuration is calibrated.}
+We calibrate the baseline configuration, with dealers short puts at $g_0$,
+because this is the configuration that, by our hypothesis, describes the real
+market.
+The control without dealers is the same model with the same parameters, with the
+dealers removed.
+
+\paragraph{What is fixed.}
+The shares of agent types, the noise $\sigma_n$, the spread of the
+fundamentalists' strengths $a_i$, the option terms (maturity, strike and $g_0$)
+and the EWMA parameter $\lambda$ are fixed, not calibrated.
+Each of them is either justified above or has little effect on prices.
+
+\paragraph{Data.}
+The data are daily closing prices of the S\&P~500 index (ticker \texttt{\textasciicircum GSPC})
+from Yahoo Finance, from 3 January 2007 to 31 March 2016.
+This is the sample of Lecture~11, Table~5.
+
+\paragraph{Paired design.}
+The randomness of the model comes from changes of view in the crowd, news about
+fundamental value, noise and the chartists' horizons, and none of these depends
+on the price.
+So with the same seed every configuration receives the same random shocks, as
+in Lecture~11, Table~9.
+Any difference between the prices of two paired runs comes from the dealers:
+directly, through their hedging, or indirectly, through other agents (such as
+chartists) reacting to the prices the dealers cause.
+Paired comparisons are tested with paired tests.
+
+\paragraph{Separate seeds for calibration.}
+The seeds used for calibration are not used in the experiments; otherwise the
+model would be fitted to the same random paths on which it is then tested.
+
+%--------------------------------------------------------------------
+\section{H1: short out-of-the-money puts produce a leverage effect}
+
+\paragraph{Claim.}
+If dealers have sold out-of-the-money puts, the leverage effect in the market is
+stronger than without dealers.
+
+\paragraph{What we measure.}
+We measure $L = \Corr(r_t, |r_{t+1}|)$, the sample Pearson correlation over the
+2300 days of one run, which gives one number per run.
+We use lag 1, as in Lecture~11, Table~5, so that the result can be compared with
+the S\&P~500.
+
+\paragraph{Why this direction.}
+Without dealers, $L$ is zero on average by Statement~11.25, since the chartists
+do not break the symmetry.
+With dealers, differentiating~\eqref{eq:fixed-point} gives
+\[
+  \frac{\partial p_t}{\partial p_t^{\mathrm{clear}}} = \frac{1}{1 - g\,S\Gamma},
+\]
+the same derivative as in the proof of Statement~11.27.
+A shock to the other agents' demand is multiplied by this factor.
+For a short put book it is larger than one and largest near the strike, that is,
+after the price has fallen (Lecture~11, Section~11.9; Frey and Stremme, 1997,
+show that hedging makes volatility depend on the price level).
+The effect carries over to the next day because the price moves little from one
+day to the next: after a fall it stays close to the strikes, where gamma is still
+large, so tomorrow's ordinary shocks are amplified as well.
+
+\paragraph{Hypotheses.}
+For each of the 50 seeds we compute the difference
+$d_i = L^{\mathrm{put}}_i - L^{\mathrm{none}}_i$.
+\[
+  H_0:\ \operatorname{median}(d) = 0,
+  \qquad
+  H_1:\ \operatorname{median}(d) < 0 .
+\]
+
+\paragraph{Test.}
+We use a one-sided sign test on the 50 paired differences, with the Holm
+correction: under $H_0$, the number of negative differences follows
+$\mathrm{Binomial}(50, 1/2)$.
+
+\paragraph{Why this test.}
+Each run with dealers has a twin run without dealers, so we look at the 50
+differences $d_i$.
+The sign test simply counts how many of them are negative.
+If the dealers had no effect, about half would be negative, as with coin flips;
+if many more are negative, the effect is real.
+The test does not look at the size of each difference, so a single run with a
+crash cannot change the result, and it needs no assumption about the shape of
+the distribution.
+The choice of the test is fixed in advance and does not depend on the data.
+
+\paragraph{Checking the assumptions.}
+The pairs are independent by construction, since the seeds are different; this
+is the only assumption of the sign test.
+
+\paragraph{Supporting result.}
+Outside the Holm correction, we also report the one-sided Wilcoxon signed-rank
+test.
+It is more powerful when the distribution of $d$ is symmetric, which we check
+with a histogram and the sample skewness.
+
+\paragraph{Effect size.}
+We report the median of $d$ with a bootstrap 95\% confidence interval
+(10\,000 resamples), and the share of negative differences with an exact
+(Clopper--Pearson) 95\% confidence interval.
+
+\paragraph{Showing the mechanism.}
+To show the mechanism, we also report how the next-day move $|r_{t+1}|$ depends
+on the distance between the price and the put strike.
+This is a description, not a test.
+
+%--------------------------------------------------------------------
+\section{H2: the mirror book reverses the asymmetry}
+
+\paragraph{Why a second hypothesis.}
+H1 can hold for a reason other than ours: dealers add volatility to the market,
+and a sceptic could say that the leverage effect simply comes with it.
+H2 answers this.
+If the dealers sell calls instead of puts, with the same book size and maturity
+and the strike at the same distance from the price, they add a similar amount of
+volatility, but their gamma now sits above the price, not below it.
+If our mechanism is right, the asymmetry must turn around: moves will be
+amplified after rises, not after falls.
+If H2 holds, what matters is \emph{where} the gamma sits, not \emph{how much}
+volatility the dealers add.
+This is a sharper prediction of the mechanism than the appearance of the effect
+in H1.
+
+\paragraph{Claim.}
+Compared with the market without dealers, dealers short out-of-the-money puts
+shift the asymmetry of volatility towards falls, and dealers short
+out-of-the-money calls shift it towards rises.
+
+\paragraph{What we measure.}
+We measure the asymmetry parameter $\gamma$ of a GJR-GARCH(1,1) model (Glosten,
+Jagannathan and Runkle, 1993), estimated from the returns of one run, which gives
+one number per run.
+
+\paragraph{How GJR-GARCH works.}
+The model describes how the variance of returns changes from day to day:
+\[
+  \sigma_t^2 = \omega + \big(\alpha + \gamma\,\mathbb{1}\{\varepsilon_{t-1} < 0\}\big)\,
+  \varepsilon_{t-1}^2 + \beta\,\sigma_{t-1}^2 ,
+\]
+where $\varepsilon_{t-1}$ is yesterday's surprise in the return.
+Today's variance has three parts: a constant $\omega$, a reaction to yesterday's
+surprise, $\alpha\,\varepsilon_{t-1}^2$, and a memory of yesterday's variance,
+$\beta\,\sigma_{t-1}^2$.
+The extra term $\gamma\,\varepsilon_{t-1}^2$ is switched on only after a fall.
+So $\gamma$ measures how much more a fall raises tomorrow's variance than a rise
+of the same size: $\gamma > 0$ is the leverage effect, and $\gamma < 0$ is the
+opposite asymmetry.
+We estimate $\omega$, $\alpha$, $\gamma$ and $\beta$ for each run by maximum
+likelihood, with code written for this project.
+
+\paragraph{Why a second measure.}
+$L$ looks only one day ahead, while GJR-GARCH uses the whole history of the
+variance, so it measures the same effect in a different way.
+If both measures agree, the result is more reliable.
+GJR-GARCH is not covered in the course; we implement it ourselves and use it in
+the analysis.
+
+\paragraph{Why this direction.}
+For puts, gamma sits below the current price, so the feedback from hedging is
+strong after falls; for calls, gamma sits above the price, so the feedback is
+strong after rises.
+So, compared with the market without dealers, $\gamma$ should be higher with
+puts and lower with calls.
+
+\paragraph{Why we compare with the market without dealers, not with zero.}
+The estimate $\hat\gamma$ can be biased even in a symmetric market.
+For example, GJR-GARCH requires $\alpha + \gamma \ge 0$, so $\gamma$ cannot fall
+below $-\alpha$ but can rise up to $1$; this one-sided limit can push the
+estimate in one direction.
+The market without dealers is symmetric by construction (Statement~11.25), so
+its $\hat\gamma$ contains only this bias and no real asymmetry.
+Measuring both books against it removes the bias.
+
+\paragraph{Hypotheses.}
+For each of the 50 seeds we compute two paired differences,
+$u_i = \hat\gamma^{\mathrm{put}}_i - \hat\gamma^{\mathrm{none}}_i$ and
+$v_i = \hat\gamma^{\mathrm{call}}_i - \hat\gamma^{\mathrm{none}}_i$.
+H2 is the claim that both shifts happen:
+\[
+  H_1:\ \mathbb{E}[u] > 0 \ \text{ and } \ \mathbb{E}[v] < 0,
+  \qquad
+  H_0:\ \mathbb{E}[u] \le 0 \ \text{ or } \ \mathbb{E}[v] \ge 0 .
+\]
+
+\paragraph{Test.}
+We run two one-sided paired t-tests, one for $u$ (alternative $\mathbb{E}[u] > 0$)
+and one for $v$ (alternative $\mathbb{E}[v] < 0$).
+H2 is supported only if both are significant.
+This is an intersection-union test (Berger, 1982): if each of the two tests is
+run at level $\alpha$, the chance of wrongly supporting H2 is at most $\alpha$, so
+no extra correction is needed inside H2.
+The single p-value $p_{\mathrm{H2}} = \max(p_u, p_v)$ enters the Holm correction
+together with H1 and H3.
+
+\paragraph{Why the t-test.}
+Here the choice depends on what we measure.
+The estimate $\hat\gamma$ is bounded: it is searched for between $-1$ and $1$.
+So no single run can produce a huge difference, and the mean of 50 bounded
+numbers is close to normal by the central limit theorem.
+Under these conditions the t-test is reliable, and it is more powerful than the
+sign test, because it uses the size of each difference and not only its sign.
+As in H1, the test is fixed in advance and does not depend on the data: we report
+a Shapiro--Wilk test of the differences only as a diagnostic and do not switch
+tests on its result.
+
+\paragraph{Reading a partial result.}
+If the puts shift the asymmetry towards falls but the calls do not shift it
+towards rises, the mechanism explains how the asymmetry appears, but the
+prediction that it turns around is not supported.
+We fix this reading now, so that a partial result is not presented as a full one.
+
+\paragraph{Failed fits.}
+If the estimation of GJR-GARCH does not converge for any of the three runs with
+the same seed (no dealers, puts, calls), that seed is dropped from H2, and the
+number of dropped seeds is reported.
+The rule is fixed now, so that we do not decide afterwards which runs to keep.
+
+\paragraph{Confidence intervals and effect sizes.}
+We report three paired differences, each with its mean, a 95\% confidence
+interval and Cohen's $d_z$ (the mean difference divided by its standard
+deviation):
+$u$, how far the puts shift the asymmetry;
+$v$, how far the calls shift it the other way;
+and $\hat\gamma^{\mathrm{call}} - \hat\gamma^{\mathrm{put}}$, the full size of
+the reversal under the same shocks.
+
+\paragraph{How comparable the two books are.}
+Equal book size and maturity, and strikes at the same log-distance, do not make
+the two books exactly mirror images, because the Black--Scholes delta is not
+exactly symmetric in $\ln(K/S)$.
+To show how comparable the feedback really was, we report, for both books, the
+distribution over the run of the feedback strength $g_0\,S_t\Gamma_t$.
+
+\paragraph{Supporting result.}
+Outside the Holm correction, we report the same comparisons for $L$: whether $L$
+moves below its value without dealers with puts and above it with calls.
+
+%--------------------------------------------------------------------
+\section{H3: the price jumps when the book is large, and near expiry}
+
+\paragraph{Idea.}
+By Statement~11.27, when the dealers' book is large enough, some prices cannot be
+an equilibrium, and the market jumps over them instead of moving through them.
+H3 checks whether this happens in a market that also has a crowd,
+fundamentalists, chartists and noise.
+H3 has two parts, and it is supported only if both hold.
+
+\paragraph{What a jump is.}
+A jump day is a day on which the branch the market was on disappears, so the
+price has to move to another branch (see ``Jumps'' in Section~2).
+Roll days are not counted, because on these days the options themselves are
+replaced; we report price moves on roll days separately.
+Large moves caused by the crowd are not counted either, and no arbitrary
+threshold is used.
+As a check, we repeat the same runs with 100 and 200 steps instead of 50 and
+compare the dates of the jumps; this matters most for part (b), where a jump
+moved by one day can change the result.
+
+\subsection*{Part (a): more jumps with a larger book}
+
+\paragraph{Claim.}
+The larger the book of short puts, the more often the price jumps.
+
+\paragraph{What we measure.}
+$J$, the number of jump days in the 2300 days of one run.
+
+\paragraph{Why this direction.}
+Jumps are only possible when $g \ge g_{\mathrm{crit}} =
+\hat\sigma_t\sqrt{T - t}\,\sqrt{2\pi}$.
+The larger $g$ is, the more often this holds, so $J$ should grow with $g$.
+
+\paragraph{Runs.}
+Short puts with $g \in \{0.02, 0.04, 0.07, 0.10, 0.13\}$, 30 runs each, with
+different seeds for each value of $g$, so that the runs are independent.
+The largest value is about 90\% of $g_{\mathrm{crit}}$ at $\hat\sigma = 20\%$ and
+one month to expiry.
+We also run $g = 0$ (30 runs) and show it on the figure as a control, but we
+leave it out of the test: with $g = 0$ there can be no jumps at all, so this
+group would make the correlation positive by construction.
+
+\paragraph{Hypotheses.}
+Let $\rho$ be Spearman's rank correlation between $g$ and $J$ over the 150 runs
+with $g > 0$.
+\[
+  H_0:\ \rho = 0, \qquad H_1:\ \rho > 0 .
+\]
+
+\paragraph{Test.}
+A one-sided test of Spearman's correlation, with the p-value computed by
+permutation: we shuffle the values of $J$ across runs 10\,000 times and count
+how often the correlation is at least as large as ours.
+
+\paragraph{Why this test.}
+We only claim that $J$ grows, not that it grows along a straight line, and
+Spearman's correlation, which works with ranks, detects any such growth.
+Many runs may have $J = 0$; the permutation p-value stays exact when many values
+are equal, while the usual formula does not.
+
+\paragraph{Effect size.}
+$\rho$ with a bootstrap 95\% confidence interval, and the mean of $J$ for each
+$g$ with a 95\% confidence interval.
+
+\subsection*{Part (b): jumps happen near expiry}
+
+\paragraph{Claim.}
+Jumps happen more often in the last week before expiry than on other days of the
+month.
+
+\paragraph{Why the last week.}
+The critical book size falls towards expiry.
+At $\hat\sigma = 20\%$ it reaches our baseline book $g_0 = 0.07$ about five
+trading days before expiry (4.9 days):
+$g_{\mathrm{crit}} = 0.2 \cdot \sqrt{5/252} \cdot \sqrt{2\pi} \approx 0.071$.
+So the last week is when, by the theory, jumps become possible for the baseline
+book.
+These are days 17 to 21 of the 21-day cycle; the roll day is day 1.
+
+\paragraph{What we measure.}
+For each run with at least one jump, $s_i$ is the share of its jumps that fall in
+the last five days of a cycle.
+Roll days cannot have jumps, so each full cycle has 20 eligible days, five of
+them in the last week.
+If jumps happened on random eligible days, the share would be the share of
+eligible days in the run that fall in the last week.
+We compute it from the actual calendar of a run: after the burn-in of 500 days,
+549 of the 2190 eligible days lie in the last week, so
+$s_0 = 549/2190 \approx 0.251$ (for a full cycle, $5/20 = 0.25$).
+
+\paragraph{Which runs.}
+All runs of part (a) with $g > 0$ and $J \ge 1$.
+If fewer than 20 runs qualify, part (b) is not tested, we report this, and H3
+counts as not supported.
+
+\paragraph{Hypotheses.}
+\[
+  H_0:\ \mathbb{E}[s] = s_0, \qquad H_1:\ \mathbb{E}[s] > s_0 .
+\]
+
+\paragraph{Test.}
+A one-sided one-sample t-test of $s_i - s_0$.
+Each $s_i$ lies between 0 and 1, so no single run can pull the mean far, and the
+mean of many such numbers is close to normal.
+
+\paragraph{Effect size.}
+The mean of $s$ with a 95\% confidence interval, and how many times it is larger
+than $s_0$.
+We also show the share of jumps in the last week separately for each $g$, because
+for different books the threshold is reached at different times.
+
+\subsection*{Combining the two parts}
+
+\paragraph{Test of H3.}
+As in H2, H3 is supported only if both parts are significant (Berger, 1982), and
+the single p-value $p_{\mathrm{H3}} = \max(p_a, p_b)$ enters the Holm correction.
+
+\paragraph{Reading a partial result.}
+If (a) holds but (b) does not, the data show that jumps become more frequent with
+a larger book, but they do not show that jumps gather in the last five days; we
+draw no further conclusion about what drives the timing.
+If part (a) is not supported, H3 as a joint claim is not supported.
+We report part (b) separately whenever enough runs contain jumps, because jumps
+can be equally rare for every book size and still happen mostly near expiry.
+
+\paragraph{Description, not a test.}
+We also show how many days before expiry the jumps happen, and what the dealers'
+volatility estimate $\hat\sigma_t$ was just before each jump.
+
+%--------------------------------------------------------------------
+\section{Sensitivity analysis and robustness checks}
+
+\paragraph{Sensitivity to herding.}
+The result of H1 depends on how strongly the crowd herds, because herding decides
+how often the price travels far enough to reach the strikes.
+We rerun H1 with the herding rate $h$ set to $0.25$, $0.5$, $1$, $2$ and $4$ times
+its calibrated value $\hat h$, keeping everything else fixed, with 30 paired seeds
+for each value, and report the effect size with its confidence interval.
+
+\paragraph{How we read it.}
+H1 holds at a given $h$ if the sign test rejects $H_0$ at $\alpha = 0.05$.
+If the effect disappears at some $h$, we say where; this shows in which kind of
+market the mechanism works.
+
+\paragraph{Robustness to the strike.}
+We also rerun H1 with puts 5\% and 15\% out of the money instead of 10\%, with 30
+paired seeds each.
+This answers the question of what happens if investors buy protection at a
+different level.
+
+\paragraph{What these checks are not.}
+These reruns are descriptive: they do not enter the Holm correction, and they do
+not decide whether H1 is supported; only the main test does.
+
+%--------------------------------------------------------------------
+\section*{References}
+\begin{description}[leftmargin=1.5em, labelindent=0pt, font=\normalfont]
+\item Berger, R.~L. (1982). Multiparameter hypothesis testing and acceptance
+  sampling. \emph{Technometrics}, 24(4), 295--300. doi:10.2307/1267823
+\item Frey, R. and Stremme, A. (1997). Market volatility and feedback effects
+  from dynamic hedging. \emph{Mathematical Finance}, 7(4), 351--374.
+  doi:10.1111/1467-9965.00036
+\item G\^arleanu, N., Pedersen, L.~H. and Poteshman, A.~M. (2009). Demand-based
+  option pricing. \emph{Review of Financial Studies}, 22(10), 4259--4299.
+  doi:10.1093/rfs/hhp005
+\item Glosten, L.~R., Jagannathan, R. and Runkle, D.~E. (1993). On the relation
+  between the expected value and the volatility of the nominal excess return on
+  stocks. \emph{Journal of Finance}, 48(5), 1779--1801.
+  doi:10.1111/j.1540-6261.1993.tb05128.x
+\item Kirman, A. (1993). Ants, rationality, and recruitment. \emph{Quarterly
+  Journal of Economics}, 108(1), 137--156. doi:10.2307/2118498
+\item Lehmann, B.~N. (1990). Fads, martingales, and market efficiency.
+  \emph{Quarterly Journal of Economics}, 105(1), 1--28. doi:10.2307/2937816
+\item Moskowitz, T.~J., Ooi, Y.~H. and Pedersen, L.~H. (2012). Time series
+  momentum. \emph{Journal of Financial Economics}, 104(2), 228--250.
+  doi:10.1016/j.jfineco.2011.11.003
+\item J.P.~Morgan/Reuters (1996). \emph{RiskMetrics --- Technical Document},
+  4th edition. New York.
+\item Course lecture notes, Financial Mathematics, Lectures 7, 8 and 11.
+\end{description}
+
+\end{document}
