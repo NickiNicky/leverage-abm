@@ -7,6 +7,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 
@@ -27,9 +28,9 @@ facts["last_day"] = str(close.index[-1].date())
 with open(ROOT / "results" / "real_facts.json", "w") as f:
     json.dump(facts, f, indent=2)
 
-lecture = {"kurtosis": 12.3, "acf1": -0.105, "acf_abs5": 0.380, "acf_abs20": 0.261,
+lecture = {"kurtosis": 12.3, "acf1": -0.105, "acf_abs1": 0.258, "acf_abs5": 0.380, "acf_abs20": 0.261,
            "leverage": -0.134, "vol_ann": 0.217}
-print(f"{'':12s}{'ours':>10s}{'Table 5':>10s}")
+print(f"{'':12s}{'ours':>10s}{'lecture':>10s}")
 for key, value in lecture.items():
     print(f"{key:12s}{facts[key]:10.3f}{value:10.3f}")
 print(f"{len(r)} returns, {facts['first_day']} to {facts['last_day']}")
@@ -48,6 +49,7 @@ ax[2].bar(lags[:20], [stylized.leverage(r, k) for k in lags[:20]], color="C3")
 ax[2].axhline(0, color="grey", lw=0.6)
 ax[2].set_xlabel("lag k, days")
 ax[2].set_title(r"Leverage: Corr$(r_t, |r_{t+k}|)$")
+ax[2].xaxis.set_major_locator(MaxNLocator(integer=True))
 fig.suptitle(f"Figure 1. S&P 500, daily, {facts['first_day']} to {facts['last_day']}, {len(r)} returns", fontsize=10)
 fig.tight_layout()
 fig.savefig(ROOT / "figures" / "fig1_real_facts.png", dpi=150)

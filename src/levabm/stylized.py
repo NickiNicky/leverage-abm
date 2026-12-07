@@ -37,13 +37,14 @@ def leverage(r, lag=1):
     return corr(r[:-lag], np.abs(r[lag:]))
 
 
-# the rows of Table 5, plus skewness
+# the rows of Tables 5 and 7, plus skewness
 def summary(r):
     r = np.asarray(r, dtype=float)
     return {
         "vol_ann": vol_ann(r),
         "kurtosis": kurtosis(r),
         "acf1": acf(r, 1),
+        "acf_abs1": acf_abs(r, 1),
         "acf_abs5": acf_abs(r, 5),
         "acf_abs20": acf_abs(r, 20),
         "leverage": leverage(r, 1),

@@ -643,6 +643,43 @@ These reruns are descriptive: they do not enter the Holm correction, and they do
 not decide whether H1 is supported; only the main test does.
 
 %--------------------------------------------------------------------
+\section{Amendments}
+
+\subsection*{Amendment 1 (7 December 2026): noise traders are calibrated}
+
+\paragraph{What changes.}
+The noise scale $\sigma_n$ is now calibrated together with the other five
+parameters, and a sixth target, $\Corr(|r_t|, |r_{t+1}|)$, is added, so that six
+parameters are fitted to six targets.
+
+\paragraph{Why.}
+Section~3 stated that $\sigma_n$ has little effect on prices.
+Trial runs on the calibration seeds, made before any experiment, showed that this
+is wrong: $\sigma_n$ sets the first-order autocorrelation of returns.
+
+\paragraph{What the trial runs showed.}
+Noise traders pull the autocorrelation down, because their position moves the
+price for one day and then disappears; chartists push it up.
+With $\sigma_n$ fixed at 0.005 the autocorrelation stayed near zero even with
+$b = 0$ ($-0.005$), while with $\sigma_n = 0.02$ it was $-0.088$.
+With $\sigma_n$ fixed, the calibration could not reach $-0.105$ and would simply
+switch the chartists off.
+
+\paragraph{The sixth target.}
+The sixth target is a row of Lecture~11, Table~7; its value is computed from our
+data by the same script as the other targets.
+
+\paragraph{What does not change.}
+Hypotheses H1--H3, their tests, the experiment seeds, the book size $g_0$ and the
+sensitivity analysis do not change.
+The leverage effect is still not a target.
+
+\paragraph{A possible limitation.}
+Since $b$ and $\sigma_n$ pull the autocorrelation in opposite directions,
+different pairs of values may fit the data equally well; if so, we report this
+as a limitation.
+
+%--------------------------------------------------------------------
 \section*{References}
 \begin{description}[leftmargin=1.5em, labelindent=0pt, font=\normalfont]
 \item Berger, R.~L. (1982). Multiparameter hypothesis testing and acceptance
