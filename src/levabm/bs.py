@@ -1,8 +1,17 @@
 # Black-Scholes formulas for the option dealers (Lecture 7), with r = 0.
 import numpy as np
-from scipy.stats import norm
+from scipy.special import ndtr
 
-PHI_0 = norm.pdf(0.0)
+PHI_0 = 1.0 / np.sqrt(2.0 * np.pi)
+
+
+# N(x), the standard normal distribution function, and phi(x), its density
+def N(x):
+    return ndtr(x)
+
+
+def phi(x):
+    return PHI_0 * np.exp(-0.5 * x**2)
 
 
 def d1(S, K, tau, sigma):
@@ -12,15 +21,15 @@ def d1(S, K, tau, sigma):
 # Statement 7.2: N(d1) for a call, N(d1) - 1 for a put
 def delta(S, K, tau, sigma, kind):
     if kind == "call":
-        return norm.cdf(d1(S, K, tau, sigma))
+        return N(d1(S, K, tau, sigma))
     if kind == "put":
-        return norm.cdf(d1(S, K, tau, sigma)) - 1.0
+        return N(d1(S, K, tau, sigma)) - 1.0
     raise ValueError(f"kind must be 'call' or 'put', got {kind!r}")
 
 
 # S * Gamma: the change of delta per unit of log S, the same for calls and puts
 def s_gamma(S, K, tau, sigma):
-    return norm.pdf(d1(S, K, tau, sigma)) / (sigma * np.sqrt(tau))
+    return phi(d1(S, K, tau, sigma)) / (sigma * np.sqrt(tau))
 
 
 def max_s_gamma(tau, sigma):
@@ -36,7 +45,7 @@ def g_crit(tau, sigma):
 def price(S, K, tau, sigma, kind):
     x1 = d1(S, K, tau, sigma)
     x2 = x1 - sigma * np.sqrt(tau)
-    call = S * norm.cdf(x1) - K * norm.cdf(x2)
+    call = S * N(x1) - K * N(x2)
     if kind == "call":
         return call
     if kind == "put":
