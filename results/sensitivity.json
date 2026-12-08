@@ -1,0 +1,100 @@
+{
+  "h x 0.25": {
+    "negative": 30,
+    "n": 30,
+    "sign_test_p": 9.313225746154785e-10,
+    "holds": true,
+    "median_d": -0.0406168704798091,
+    "median_d_ci95": [
+      -0.05311535528516144,
+      -0.03566979128316013
+    ],
+    "vol_ann_no_dealers": 0.1966823969182126,
+    "kurtosis_no_dealers": 4.4837411548045925,
+    "jumps_per_run_puts": 1.2
+  },
+  "h x 0.5": {
+    "negative": 30,
+    "n": 30,
+    "sign_test_p": 9.313225746154785e-10,
+    "holds": true,
+    "median_d": -0.031989690619728256,
+    "median_d_ci95": [
+      -0.03944741804987506,
+      -0.023849586640936112
+    ],
+    "vol_ann_no_dealers": 0.19895277253453392,
+    "kurtosis_no_dealers": 6.3039427502845795,
+    "jumps_per_run_puts": 1.0
+  },
+  "h x 1": {
+    "negative": 29,
+    "n": 30,
+    "sign_test_p": 2.8870999813079834e-08,
+    "holds": true,
+    "median_d": -0.03242603429964892,
+    "median_d_ci95": [
+      -0.04165720718636827,
+      -0.0231182294742193
+    ],
+    "vol_ann_no_dealers": 0.20788923363429684,
+    "kurtosis_no_dealers": 10.536867347438669,
+    "jumps_per_run_puts": 0.8666666666666667
+  },
+  "h x 2": {
+    "negative": 28,
+    "n": 30,
+    "sign_test_p": 4.33996319770813e-07,
+    "holds": true,
+    "median_d": -0.023172267902123376,
+    "median_d_ci95": [
+      -0.028839593827241015,
+      -0.011893329090467981
+    ],
+    "vol_ann_no_dealers": 0.19974729880307496,
+    "kurtosis_no_dealers": 18.33105006418819,
+    "jumps_per_run_puts": 0.9
+  },
+  "h x 4": {
+    "negative": 28,
+    "n": 30,
+    "sign_test_p": 4.33996319770813e-07,
+    "holds": true,
+    "median_d": -0.02270581818238479,
+    "median_d_ci95": [
+      -0.029896657007626087,
+      -0.013995471418972867
+    ],
+    "vol_ann_no_dealers": 0.19864792314958843,
+    "kurtosis_no_dealers": 32.51030986305021,
+    "jumps_per_run_puts": 0.8
+  },
+  "strike 5% OTM": {
+    "negative": 30,
+    "n": 30,
+    "sign_test_p": 9.313225746154785e-10,
+    "holds": true,
+    "median_d": -0.033643369002986985,
+    "median_d_ci95": [
+      -0.04648901775926487,
+      -0.022086657243453038
+    ],
+    "vol_ann_no_dealers": 0.20788923363429684,
+    "kurtosis_no_dealers": 10.536867347438669,
+    "jumps_per_run_puts": 4.466666666666667
+  },
+  "strike 15% OTM": {
+    "negative": 29,
+    "n": 30,
+    "sign_test_p": 2.8870999813079834e-08,
+    "holds": true,
+    "median_d": -0.02811042273394247,
+    "median_d_ci95": [
+      -0.03136319921242893,
+      -0.020661208757995743
+    ],
+    "vol_ann_no_dealers": 0.20788923363429684,
+    "kurtosis_no_dealers": 10.536867347438669,
+    "jumps_per_run_puts": 0.3
+  }
+}
