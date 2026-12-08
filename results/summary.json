@@ -1,0 +1,21 @@
+{
+  "alpha": 0.05,
+  "holm": {
+    "H2": {
+      "p": 9.297384150105593e-19,
+      "threshold": 0.016666666666666666,
+      "supported": true
+    },
+    "H1": {
+      "p": 4.529709940470639e-14,
+      "threshold": 0.025,
+      "supported": true
+    },
+    "H3": {
+      "p": 9.999000099990002e-05,
+      "threshold": 0.05,
+      "supported": true
+    }
+  },
+  "share_of_sp500_leverage_from_dealers": 0.23419197427996102
+}
