@@ -38,10 +38,10 @@ src/levabm/   the model
   stylized.py     stylized facts of returns
   gjr.py          GJR-GARCH(1,1) by maximum likelihood (a model outside the course)
 tests/        40 tests of the model (pytest)
-scripts/      every number and figure, run in order 00 to 11
+scripts/      every number and figure, run in order 00 to 13
 data/         S&P 500 closing prices, 2007-01-03 to 2016-03-31 (Yahoo Finance)
 results/      outputs of the scripts (json and csv)
-figures/      figures 1–7
+figures/      figures 1–9
 notebooks/    run_in_colab.ipynb: the whole pipeline in Google Colab
 ```
 
@@ -59,6 +59,8 @@ notebooks/    run_in_colab.ipynb: the whole pipeline in Google Colab
 | `09_holm.py` | Holm correction over H1–H3 | seconds |
 | `10_sensitivity.py` | sensitivity of H1 to herding and strike, Figure 6 | ~2 min |
 | `11_mechanism_figure.py` | the mechanism, Figure 7 | ~1 min |
+| `12_mirror_figure.py` | extra move tomorrow with puts and with calls, by today's return, Figure 8 | ~1 min |
+| `13_sensitivity_pairs.py` | every pair of the sensitivity analysis, Figure 9 | seconds |
 
 ## How to reproduce
 
@@ -68,7 +70,7 @@ pytest -q
 python scripts/01_real_facts.py
 python scripts/02_calibrate.py      # optional: its result is in results/calibration.json
 python scripts/03_calibration_figure.py
-# ... and so on to scripts/11_mechanism_figure.py
+# ... and so on to scripts/13_sensitivity_pairs.py
 ```
 
 Or open `notebooks/run_in_colab.ipynb` in Google Colab and run all cells (about 5 minutes; the
