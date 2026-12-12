@@ -1,3 +1,4 @@
+# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # The runs of H3: short puts with five book sizes g (and g = 0 as a control),
 # 30 runs each, with different seeds for each g, so that the runs are independent.
 # Runs with jumps are repeated with 100 and 200 steps to check the jump dates.

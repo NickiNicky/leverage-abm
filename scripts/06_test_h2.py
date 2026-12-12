@@ -1,3 +1,4 @@
+# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # H2: compared with no dealers, short puts shift the asymmetry gamma of GJR-GARCH up
 # and short calls shift it down. The tests fixed in hypotheses.pdf, Section 5.
 # Reads results/paired_runs.csv, writes results/h2.json and figures/fig4_h2.png
@@ -33,8 +34,9 @@ def effect(x):
 
 
 # the two one-sided paired t-tests; H2 needs both (intersection-union test, Berger 1982)
-p_u = stats.ttest_1samp(u, 0.0, alternative="greater").pvalue
-p_v = stats.ttest_1samp(v, 0.0, alternative="less").pvalue
+test_u = stats.ttest_1samp(u, 0.0, alternative="greater")
+test_v = stats.ttest_1samp(v, 0.0, alternative="less")
+p_u, p_v = test_u.pvalue, test_v.pvalue
 p_h2 = max(p_u, p_v)
 
 # supporting result, outside Holm: the same comparisons for L
@@ -48,7 +50,9 @@ out = {
     "n_seeds": len(u),
     "dropped_seeds": dropped,
     "p_u": float(p_u),
+    "t_u": float(test_u.statistic),
     "p_v": float(p_v),
+    "t_v": float(test_v.statistic),
     "p_h2": float(p_h2),
     "shapiro_p": {"u": float(stats.shapiro(u).pvalue), "v": float(stats.shapiro(v).pvalue)},
     "u_put_minus_none": effect(u),

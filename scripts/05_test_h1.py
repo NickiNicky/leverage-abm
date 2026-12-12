@@ -1,3 +1,4 @@
+# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # H1: short out-of-the-money puts make the leverage effect L = Corr(r_t, |r_{t+1}|) stronger.
 # The tests fixed in hypotheses.pdf, Section 4.
 # Reads results/paired_runs.csv, writes results/h1.json and figures/fig3_h1.png
@@ -55,27 +56,29 @@ print(f"median d = {out['median_d']:.4f}, 95% CI {np.round(out['median_d_ci95'],
 print(f"share negative = {out['share_negative']:.2f}, 95% CI {np.round(out['share_negative_ci95'], 2)}")
 print("median L:", {k: round(v, 4) for k, v in out["median_L"].items()}, f" S&P 500: {sp500:.4f}")
 
-fig, ax = plt.subplots(1, 2, figsize=(11, 4))
-ax[0].hist(d, bins=15, color="C0", alpha=0.7)
-ax[0].axvline(0, color="k", lw=0.8)
-ax[0].axvline(np.median(d), color="C3", lw=1.5, label=f"median {np.median(d):.3f}")
-ax[0].set_xlabel(r"$d_i = L^{\mathrm{put}}_i - L^{\mathrm{none}}_i$")
-ax[0].set_ylabel("seeds")
-ax[0].set_title(f"Paired differences: {negative} of {nonzero} negative")
-ax[0].legend(fontsize=8)
-
-lim = [min(L["none"].min(), L["put"].min(), sp500) - 0.02, max(L["none"].max(), L["put"].max()) + 0.02]
-ax[1].plot(lim, lim, color="grey", lw=0.8, label="no effect")
-ax[1].scatter(L["none"], L["put"], s=15)
-ax[1].axhline(sp500, color="C3", ls="--", lw=1, label=f"S&P 500 ({sp500:.3f})")
-ax[1].set_xlim(lim)
-ax[1].set_ylim(lim)
-ax[1].set_xlabel(r"$L$ without dealers")
-ax[1].set_ylabel(r"$L$ with short puts (same seed)")
-ax[1].set_title("Each point is one seed")
-ax[1].legend(fontsize=8)
-
-fig.suptitle(r"Figure 3. H1: leverage effect $L = $Corr$(r_t, |r_{t+1}|)$, " + f"{n} paired seeds", fontsize=10)
+# Figure 3: one row per market, its L without dealers (blue) and with short puts (red), the same shocks
+NAVY, BLUE, RED, GREY, PAPER = "#14213D", "#1F4E8C", "#C0392B", "#B9C4D4", "#FBFAF7"
+plt.rcParams.update({"font.size": 15, "text.color": NAVY, "axes.labelcolor": NAVY, "xtick.color": NAVY,
+                     "ytick.color": NAVY, "axes.edgecolor": GREY, "mathtext.fontset": "cm"})
+rows = L.sort_values("none")                       # markets ordered by L without dealers
+y = np.arange(1, n + 1)
+fig, ax = plt.subplots(figsize=(9, 8.6), facecolor=PAPER)
+ax.set_facecolor(PAPER)
+ax.axvline(0, color=NAVY, lw=1.5)
+ax.axvline(sp500, color="#6B7280", lw=1.5, ls="--")
+ax.text(sp500 + 0.003, n + 1.2, f"S&P 500: {sp500:.3f}".replace("-", "−"), color="#4A5568", fontsize=14, va="bottom")
+ax.hlines(y, rows["none"], rows["put"], color=GREY, lw=1.5)
+ax.scatter(rows["none"], y, s=46, color=BLUE, zorder=3, label="without dealers")
+ax.scatter(rows["put"], y, s=46, color=RED, zorder=3, label="with dealers (short puts)")
+ax.set_ylim(0, n + 3)
+ax.set_yticks([1, 10, 20, 30, 40, 50])
+ax.set_ylabel("market (seed); both runs get the same shocks", fontsize=14)
+ax.set_xlabel(r"leverage effect  $L=\mathrm{Corr}(r_t,\,|r_{t+1}|)$", fontsize=15)
+ax.legend(loc="lower right", fontsize=14, frameon=True, facecolor=PAPER, edgecolor=GREY)
+ax.text(0.99, 0.12, f"red left of blue: {negative} of {nonzero}", transform=ax.transAxes, ha="right",
+        fontsize=14, fontweight="bold", bbox=dict(facecolor=PAPER, edgecolor="none", pad=2))
+for side in ("top", "right"):
+    ax.spines[side].set_visible(False)
 fig.tight_layout()
-fig.savefig(ROOT / "figures" / "fig3_h1.png", dpi=150)
+fig.savefig(ROOT / "figures" / "fig3_h1.png", dpi=200, facecolor=PAPER)
 print("saved figures/fig3_h1.png")

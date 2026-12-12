@@ -1,3 +1,4 @@
+# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # Statistics of a return series (Lecture 11, Section 11.6, Table 5).
 # Each one turns a run into a single number, so one run is one observation.
 import numpy as np

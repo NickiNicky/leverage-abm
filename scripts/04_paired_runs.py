@@ -1,3 +1,4 @@
+# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # The paired runs of H1 and H2: the same 50 experiment seeds for three books
 # (no dealers, short puts, short calls), so the three runs of a seed see the same shocks.
 # Reads results/calibration.json, writes results/paired_runs.csv (one row per run)

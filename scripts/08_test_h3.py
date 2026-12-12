@@ -1,3 +1,4 @@
+# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # H3: the price jumps more often when the book is larger (a), and near expiry (b).
 # The tests fixed in hypotheses.pdf, Section 6.
 # Reads results/h3_runs.csv and results/h3_jumps.csv, writes results/h3.json and figures/fig5_h3.png
@@ -54,6 +55,7 @@ def share_test(table):
     lo, hi = stats.t.interval(0.95, len(s) - 1, loc=s.mean(), scale=stats.sem(s))
     return {"n_runs": len(s), "mean_s": float(s.mean()), "ci95": [float(lo), float(hi)],
             "times_s0": float(s.mean() / S0),
+            "t": float(stats.ttest_1samp(s - S0, 0.0, alternative="greater").statistic),
             "p": float(stats.ttest_1samp(s - S0, 0.0, alternative="greater").pvalue)}
 
 

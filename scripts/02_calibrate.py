@@ -1,3 +1,4 @@
+# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # Calibration by simulated moments (hypotheses.pdf, Section 3 and Amendment 1).
 # Six parameters are chosen so that the average statistics of the model, on the
 # baseline configuration (short puts, g0), match six facts of the S&P 500.
