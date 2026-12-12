@@ -1,3 +1,4 @@
+# Written with the help of Claude; checked and tested by the team.
 # Walrasian clearing with dealers (Section 2 of hypotheses.pdf).
 #
 # The price solves  p = p_clear + g * Delta(e^p),  i.e.  F(p) = 0  with

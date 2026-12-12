@@ -1,3 +1,4 @@
+# Written with the help of Claude; checked and tested by the team.
 # GJR-GARCH(1,1), Glosten, Jagannathan and Runkle (1993): a model outside the course.
 #   r_t = mu + e_t,   e_t = sigma_t z_t,   z_t ~ N(0, 1)
 #   sigma_t^2 = omega + (alpha + gamma * 1{e_{t-1} < 0}) e_{t-1}^2 + beta sigma_{t-1}^2

@@ -1,3 +1,4 @@
+# Written with the help of Claude; checked and tested by the team.
 # Figure 2: the calibrated model next to the S&P 500 (the stylized facts it reproduces).
 # Uses the calibration seeds only, never the experiment seeds.
 # Reads results/calibration.json and the data, writes figures/fig2_calibration.png

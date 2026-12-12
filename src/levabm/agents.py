@@ -1,3 +1,4 @@
+# Written with the help of Claude; checked and tested by the team.
 # The five agent types. Each type reports its total demand for the asset:
 # the average position of its agents (so the number of agents sets only how
 # different they are, and the scale parameter sets the weight of the type).

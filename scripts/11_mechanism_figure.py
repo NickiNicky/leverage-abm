@@ -1,3 +1,4 @@
+# Written with the help of Claude; checked and tested by the team.
 # Figure 7, descriptive (promised in hypotheses.pdf, H1 and H2):
 # (a) how the next day's move depends on the distance to the put strike, with and without dealers;
 # (b) how strong the feedback g0 * S * Gamma is for the put book and the call book.

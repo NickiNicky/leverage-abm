@@ -1,3 +1,4 @@
+# Written with the help of Claude; checked and tested by the team.
 # One run of the model: the daily loop of Lecture 11, Section 11.2.
 from dataclasses import dataclass, replace
 

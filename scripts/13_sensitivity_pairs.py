@@ -1,3 +1,4 @@
+# Written with the help of Claude; checked and tested by the team.
 # Figure 9, descriptive: every pair of the sensitivity analysis of H1, one dot per pair of markets.
 # Shows which pairs have d >= 0 (the dealers did not make the leverage effect stronger) and how close they are to zero.
 # Reads results/sensitivity_runs.csv (from 10_sensitivity.py), writes figures/fig9_sensitivity_pairs.png

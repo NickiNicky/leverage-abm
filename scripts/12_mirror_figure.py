@@ -1,3 +1,4 @@
+# Written with the help of Claude; checked and tested by the team.
 # Figure 8, descriptive: the mirror image of H2. After a fall or a rise of a given size today, how much bigger
 # tomorrow's move is with short puts and with short calls than in the same market without dealers.
 # Reruns the paired runs of H1 and H2 (seeds 1-50); writes figures/fig8_mirror.png

@@ -1,3 +1,4 @@
+# Written with the help of Claude; checked and tested by the team.
 # The paired runs of H1 and H2: the same 50 experiment seeds for three books
 # (no dealers, short puts, short calls), so the three runs of a seed see the same shocks.
 # Reads results/calibration.json, writes results/paired_runs.csv (one row per run)

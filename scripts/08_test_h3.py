@@ -1,3 +1,4 @@
+# Written with the help of Claude; checked and tested by the team.
 # H3: the price jumps more often when the book is larger (a), and near expiry (b).
 # The tests fixed in hypotheses.pdf, Section 6.
 # Reads results/h3_runs.csv and results/h3_jumps.csv, writes results/h3.json and figures/fig5_h3.png

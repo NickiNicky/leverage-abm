@@ -1,3 +1,4 @@
+# Written with the help of Claude; checked and tested by the team.
 # Sensitivity analysis of H1 (hypotheses.pdf, Section 7): herding rate h times 0.25, 0.5, 1, 2, 4,
 # and puts 5% and 15% out of the money. 30 paired seeds per setting. Descriptive, not in Holm.
 # Reads results/calibration.json, writes results/sensitivity_runs.csv, results/sensitivity.json

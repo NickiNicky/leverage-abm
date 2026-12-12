@@ -1,3 +1,4 @@
+# Written with the help of Claude; checked and tested by the team.
 import numpy as np
 import pytest
 

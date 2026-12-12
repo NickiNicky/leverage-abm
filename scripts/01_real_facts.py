@@ -1,3 +1,4 @@
+# Written with the help of Claude; checked and tested by the team.
 # Stylized facts of the S&P 500: the calibration targets and the benchmark for H1.
 # Reads data/sp500_2007_2016.csv, writes results/real_facts.json and figures/fig1_real_facts.png
 import json
