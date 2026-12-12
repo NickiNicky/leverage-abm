@@ -1,5 +1,5 @@
-# Figure 8, descriptive: the mirror image of H2. How large tomorrow's move is after a fall or a rise
-# of a given size today, without dealers, with short puts and with short calls.
+# Figure 8, descriptive: the mirror image of H2. After a fall or a rise of a given size today, how much bigger
+# tomorrow's move is with short puts and with short calls than in the same market without dealers.
 # Reruns the paired runs of H1 and H2 (seeds 1-50); writes figures/fig8_mirror.png
 import json
 import sys
@@ -17,9 +17,9 @@ from levabm.simulation import Params, simulate  # noqa: E402
 
 SEEDS = list(range(1, 51))
 BASE = Params().but(**json.load(open(ROOT / "results" / "calibration.json"))["params"])
-BOOKS = [("none", None, "C7", "no dealers"), ("put", "put", "C0", "short puts"), ("call", "call", "C1", "short calls")]
-EDGES = np.array([-np.inf, -3, -2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 3, np.inf])   # today's return, %
-CENTRES = np.array([-3.5, -2.5, -1.75, -1.25, -0.75, -0.25, 0.25, 0.75, 1.25, 1.75, 2.5, 3.5])
+BOOKS = [("none", None), ("put", "put"), ("call", "call")]
+EDGES = [-np.inf, -3, -1.5, 0, 1.5, 3, np.inf]          # today's return, %
+LABELS = ["below −3", "−3 to −1.5", "−1.5 to 0", "0 to 1.5", "1.5 to 3", "above 3"]
 
 
 # today's return and tomorrow's absolute return, in per cent, for one seed and one book
@@ -30,40 +30,47 @@ def pairs(job):
 
 
 def main():
-    stats = {}
+    days = {}
     with ProcessPoolExecutor() as pool:
-        for name, kind, _, _ in BOOKS:
+        for name, kind in BOOKS:
             runs = list(pool.map(pairs, [(seed, kind) for seed in SEEDS]))
-            today = np.concatenate([x for x, _ in runs])
-            tomorrow = np.concatenate([y for _, y in runs])
-            which = np.digitize(today, EDGES) - 1
-            groups = [tomorrow[which == k] for k in range(len(CENTRES))]
-            stats[name] = (np.array([g.mean() for g in groups]),
-                           np.array([g.std() / np.sqrt(len(g)) for g in groups]))
+            days[name] = (np.concatenate([x for x, _ in runs]), np.concatenate([y for _, y in runs]))
 
-    labels = ["< −3", "−2.5", "−1.75", "−1.25", "−0.75", "−0.25", "0.25", "0.75", "1.25", "1.75", "2.5", "> 3"]
-    fig, ax = plt.subplots(1, 2, figsize=(13, 4.5))
-    for name, _, color, label in BOOKS:
-        mean, se = stats[name]
-        ax[0].errorbar(CENTRES, mean, yerr=1.96 * se, fmt="o-", color=color, ms=5, lw=1.5, capsize=3, label=label)
-        if name != "none":
-            diff = mean - stats["none"][0]
-            ax[1].errorbar(CENTRES, diff, yerr=1.96 * np.hypot(se, stats["none"][1]), fmt="o-", color=color,
-                           ms=5, lw=1.5, capsize=3, label=f"{label} minus no dealers")
-    ax[0].set_ylabel(r"mean of tomorrow's move $|r_{t+1}|$, %")
-    ax[0].set_title("(a) Tomorrow's move after today's return", fontsize=10)
-    ax[1].axhline(0, color="grey", lw=0.8)
-    ax[1].set_ylabel("extra move caused by the dealers, %")
-    ax[1].set_title("(b) The same, minus the market without dealers: a mirror image", fontsize=10)
-    for a in ax:
-        a.axvline(0, color="grey", lw=0.6)
-        a.set_xticks(CENTRES, labels, fontsize=8)
-        a.set_xlabel("today's return $r_t$, %  (falls on the left, rises on the right)")
-        a.legend(fontsize=9)
-    fig.suptitle("Figure 8. Puts make the market nervous after falls, calls after rises "
-                 "(seeds 1–50 of H1 and H2, means with 95% intervals)", fontsize=10)
+    # mean of tomorrow's move in one bin of today's return, and its standard error
+    def mean_se(name, k):
+        today, tomorrow = days[name]
+        y = tomorrow[(today > EDGES[k]) & (today <= EDGES[k + 1])]
+        return y.mean(), y.std() / np.sqrt(len(y))
+
+    NAVY, RED, ORANGE, LINE, PAPER, BODY = "#14213D", "#C0392B", "#E08A1E", "#B9C4D4", "#FBFAF7", "#4A5568"
+    plt.rcParams.update({"font.size": 16, "text.color": NAVY, "axes.labelcolor": NAVY, "xtick.color": NAVY,
+                         "ytick.color": NAVY, "axes.edgecolor": LINE})
+    fig, ax = plt.subplots(figsize=(12, 6), facecolor=PAPER)
+    ax.set_facecolor(PAPER)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.axvspan(-0.5, 2.5, color="#F4E3E1", zorder=0)
+    ax.axvspan(2.5, 5.5, color="#FBEBD6", zorder=0)
+    xs = np.arange(len(LABELS))
+    for name, color, label in (("put", RED, "short puts"), ("call", ORANGE, "short calls")):
+        extra, half = [], []
+        for k in xs:                      # extra move in % of the no-dealer move, 95% interval
+            (m, se), (m0, se0) = mean_se(name, k), mean_se("none", k)
+            extra.append(100 * (m - m0) / m0)
+            half.append(100 * 1.96 * np.hypot(se, se0) / m0)
+        ax.errorbar(xs, extra, yerr=half, fmt="o-", color=color, ms=10, lw=3, capsize=4, label=label)
+        print(label, np.round(extra, 1), "+-", np.round(half, 1))
+    ax.axhline(0, color=NAVY, lw=1.4)
+    ax.set_xticks(xs, LABELS)
+    ax.set_xlim(-0.5, 5.5)
+    ax.set_ylim(-3, 34)
+    ax.text(1, 31, "today the price fell", ha="center", fontsize=16, color=BODY)
+    ax.text(4, 31, "today the price rose", ha="center", fontsize=16, color=BODY)
+    ax.set_xlabel("today's return, %")
+    ax.set_ylabel("tomorrow's move: how much bigger\nthan without dealers, %")
+    ax.legend(frameon=False, fontsize=16, loc="upper center", bbox_to_anchor=(0.5, 0.9), ncol=2)
     fig.tight_layout()
-    fig.savefig(ROOT / "figures" / "fig8_mirror.png", dpi=150)
+    fig.savefig(ROOT / "figures" / "fig8_mirror.png", dpi=200, facecolor=PAPER)
     print("saved figures/fig8_mirror.png")
 
 
