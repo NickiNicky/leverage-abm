@@ -73,24 +73,33 @@ print("median gamma:", {k: round(x, 4) for k, x in out["median_gamma"].items()})
 print(f"supporting L: put below none p = {p_L_put:.2g}, call above none p = {p_L_call:.2g}")
 print("feedback g0*S*Gamma, median over runs:\n", feedback.round(3))
 
-fig, ax = plt.subplots(1, 2, figsize=(11, 4))
-ax[0].boxplot([gamma["none"], gamma["put"], gamma["call"]], showfliers=True)
-ax[0].set_xticks([1, 2, 3], ["no dealers", "short puts", "short calls"])
-ax[0].axhline(0, color="grey", lw=0.8)
-ax[0].set_ylabel(r"$\hat\gamma$ of GJR-GARCH")
-ax[0].set_title(r"Asymmetry $\hat\gamma$ by book, " + f"{len(u)} seeds")
-
-for i, (name, x) in enumerate([("u = put - none", u), ("v = call - none", v), ("call - put", w)]):
-    e = effect(x)
-    ax[1].errorbar(e["mean"], i, xerr=[[e["mean"] - e["ci95"][0]], [e["ci95"][1] - e["mean"]]],
-                   fmt="o", color=f"C{i}", capsize=4)
-ax[1].axvline(0, color="grey", lw=0.8)
-ax[1].set_yticks([0, 1, 2], ["u = put − none", "v = call − none", "call − put"])
-ax[1].invert_yaxis()
-ax[1].set_xlabel(r"mean paired difference of $\hat\gamma$, 95% CI")
-ax[1].set_title("Paired differences (same shocks)")
-
-fig.suptitle("Figure 4. H2: the call book turns the asymmetry around", fontsize=10)
+# Figure 4: for each market, how much the dealers changed its asymmetry gamma (same market, same shocks):
+# short puts minus no dealers (upper row) and short calls minus no dealers (lower row)
+NAVY, RED, ORANGE, LINE, PAPER = "#14213D", "#C0392B", "#E08A1E", "#B9C4D4", "#FBFAF7"
+plt.rcParams.update({"font.size": 15, "text.color": NAVY, "axes.labelcolor": NAVY, "xtick.color": NAVY,
+                     "ytick.color": NAVY, "axes.edgecolor": LINE, "mathtext.fontset": "cm"})
+jitter = np.random.default_rng(0)                  # spreads the dots up and down so they do not overlap
+fig, ax = plt.subplots(figsize=(12, 5.2), facecolor=PAPER)
+ax.set_facecolor(PAPER)
+ax.axvline(0, color=NAVY, lw=1.8)
+for row, d, color, side in [(1, u, RED, "above"), (0, v, ORANGE, "below")]:
+    ax.scatter(d, row + jitter.uniform(-0.18, 0.18, len(d)), s=40, color=color, alpha=0.85, zorder=3)
+    e = effect(d)
+    ax.errorbar(e["mean"], row, xerr=[[e["mean"] - e["ci95"][0]], [e["ci95"][1] - e["mean"]]],
+                fmt="D", ms=11, color=NAVY, capsize=6, lw=2.5, zorder=4)
+    count = int(np.sum(d > 0)) if side == "above" else int(np.sum(d < 0))
+    ax.text(e["mean"], row + 0.3, f"mean {e['mean']:+.3f}   ({count} of {len(d)} {side} zero)".replace("-", "−"),
+            ha="center", va="bottom", fontsize=15, fontweight="bold")
+ax.set_yticks([0, 1], ["with short calls\nminus without dealers", "with short puts\nminus without dealers"], fontsize=15)
+ax.set_ylim(-0.6, 1.75)
+lim = 1.1 * max(np.abs(u).max(), np.abs(v).max())
+ax.set_xlim(-lim, lim)
+ax.text(-lim * 0.98, 1.62, "← more nervous after rises", fontsize=14, color="#4A5568", va="center")
+ax.text(lim * 0.98, 1.62, "more nervous after falls →", fontsize=14, color="#4A5568", ha="right", va="center")
+ax.set_xlabel(r"change in asymmetry $\gamma$ caused by the dealers (same market, same shocks)", fontsize=15)
+for side in ("top", "right", "left"):
+    ax.spines[side].set_visible(False)
+ax.tick_params(axis="y", length=0)
 fig.tight_layout()
-fig.savefig(ROOT / "figures" / "fig4_h2.png", dpi=150)
+fig.savefig(ROOT / "figures" / "fig4_h2.png", dpi=200, facecolor=PAPER)
 print("saved figures/fig4_h2.png")
