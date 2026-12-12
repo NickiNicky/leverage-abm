@@ -1,4 +1,3 @@
-# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # The five agent types. Each type reports its total demand for the asset:
 # the average position of its agents (so the number of agents sets only how
 # different they are, and the scale parameter sets the weight of the type).

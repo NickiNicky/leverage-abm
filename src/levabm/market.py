@@ -1,4 +1,3 @@
-# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # Walrasian clearing with dealers (Section 2 of hypotheses.pdf).
 #
 # The price solves  p = p_clear + g * Delta(e^p),  i.e.  F(p) = 0  with

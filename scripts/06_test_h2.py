@@ -1,4 +1,3 @@
-# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # H2: compared with no dealers, short puts shift the asymmetry gamma of GJR-GARCH up
 # and short calls shift it down. The tests fixed in hypotheses.pdf, Section 5.
 # Reads results/paired_runs.csv, writes results/h2.json and figures/fig4_h2.png

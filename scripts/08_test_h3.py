@@ -1,4 +1,3 @@
-# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # H3: the price jumps more often when the book is larger (a), and near expiry (b).
 # The tests fixed in hypotheses.pdf, Section 6.
 # Reads results/h3_runs.csv and results/h3_jumps.csv, writes results/h3.json and figures/fig5_h3.png

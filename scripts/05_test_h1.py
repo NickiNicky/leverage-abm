@@ -1,4 +1,3 @@
-# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # H1: short out-of-the-money puts make the leverage effect L = Corr(r_t, |r_{t+1}|) stronger.
 # The tests fixed in hypotheses.pdf, Section 4.
 # Reads results/paired_runs.csv, writes results/h1.json and figures/fig3_h1.png

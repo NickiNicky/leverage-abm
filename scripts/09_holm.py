@@ -1,4 +1,3 @@
-# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # The Holm correction over the three hypotheses (hypotheses.pdf, Section 3), alpha = 0.05.
 # Reads results/h1.json, h2.json, h3.json, writes results/summary.json
 import json

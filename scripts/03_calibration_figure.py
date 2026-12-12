@@ -1,4 +1,3 @@
-# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # Figure 2: the calibrated model next to the S&P 500 (the stylized facts it reproduces).
 # Uses the calibration seeds only, never the experiment seeds.
 # Reads results/calibration.json and the data, writes figures/fig2_calibration.png

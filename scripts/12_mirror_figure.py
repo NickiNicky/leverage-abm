@@ -1,4 +1,3 @@
-# Written with the help of Claude (Anthropic), an AI assistant; checked and run by the authors (README, "Use of AI").
 # Figure 8, descriptive: the mirror image of H2. How large tomorrow's move is after a fall or a rise
 # of a given size today, without dealers, with short puts and with short calls.
 # Reruns the paired runs of H1 and H2 (seeds 1-50); writes figures/fig8_mirror.png
