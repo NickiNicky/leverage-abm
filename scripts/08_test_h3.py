@@ -100,29 +100,51 @@ print(f"p_H3 = max = {p_h3:.2g}")
 print("jump dates check:", out["jump_dates_check"])
 print("description:", out["description"])
 
-fig, ax = plt.subplots(1, 2, figsize=(11, 4))
+NAVY, BLUE, RED, GREY, LINE, PAPER = "#14213D", "#1F4E8C", "#C0392B", "#9AA5B8", "#B9C4D4", "#FBFAF7"
+plt.rcParams.update({"font.size": 14, "text.color": NAVY, "axes.labelcolor": NAVY, "xtick.color": NAVY,
+                     "ytick.color": NAVY, "axes.edgecolor": LINE, "mathtext.fontset": "cm"})
+fig, ax = plt.subplots(1, 2, figsize=(14, 5.4), facecolor=PAPER, gridspec_kw={"width_ratios": [1, 1.25]})
+for a in ax:
+    a.set_facecolor(PAPER)
+    for side in ("top", "right"):
+        a.spines[side].set_visible(False)
+
+# (a) average number of jump days per run for each book size, with its 95% interval
 for k, (value, group) in enumerate(runs.groupby("g")):
-    color = "grey" if value == 0 else "C0"
-    x = k + rng.uniform(-0.15, 0.15, len(group))
-    ax[0].scatter(x, group["J"], s=8, color=color, alpha=0.5)
     m, lo, hi = J_by_g[str(value)]
-    ax[0].errorbar(k + 0.3, m, yerr=[[m - lo], [hi - m]], fmt="o", color="C3", capsize=4)
-ax[0].set_xticks(range(len(J_by_g)), [f"{float(v):.2f}" for v in J_by_g])
-ax[0].set_xlabel("book size g (0 = control, not in the test)")
-ax[0].set_ylabel("jump days J in one run")
-ax[0].set_title(rf"(a) More jumps with a larger book: $\rho$ = {rho:.2f}")
+    ax[0].bar(k, m, width=0.62, color=GREY if value == 0 else BLUE)
+    if hi > m:
+        ax[0].errorbar(k, m, yerr=[[m - lo], [hi - m]], color=NAVY, capsize=6, lw=2)
+    ax[0].text(k, max(hi, m) + 0.12, f"{int((group['J'] > 0).sum())} of {len(group)}",
+               ha="center", va="bottom", fontsize=12)
+ax[0].set_xticks(range(len(J_by_g)), ["0\n(no dealers)"] + [f"{float(v):.2f}" for v in list(J_by_g)[1:]])
+ax[0].set_xlabel("size of the dealers' put book g")
+ax[0].set_ylabel("jump days in one run (mean)")
+ax[0].set_ylim(0, 4.8)
+ax[0].set_title("(a) larger book, more jumps\nlabels: runs with at least one jump", fontsize=14, loc="left")
 
+# (b) for each run with jumps, the share of its jumps on each day of the 21-day cycle, averaged over runs:
+# every run counts the same, as in the test, so the red bars add up to the mean share s from part (b)
 days = np.arange(2, 22)
-counts = [int((jumps["day_of_cycle"] == d).sum()) for d in days]
-ax[1].bar(days, counts, color=["C3" if d >= 17 else "C0" for d in days])
-ax[1].axhline(len(jumps) / 20, color="k", ls="--", lw=0.8, label="if jumps were on random days")
+with_jumps = test_runs[test_runs["J"] > 0]
+day_share = np.zeros(len(days))
+for r in with_jumps.itertuples():
+    own = jumps[(jumps["g"] == r.g) & (jumps["seed"] == r.seed)]["day_of_cycle"].to_numpy()
+    day_share += np.array([np.mean(own == d) for d in days]) / len(with_jumps)
+ax[1].bar(days, 100 * day_share, width=0.75, color=[RED if d >= 17 else BLUE for d in days])
+ax[1].axhline(100 / 20, color=NAVY, ls="--", lw=1.4)
+ax[1].text(2.6, 100 / 20 + 0.9, "if jumps fell on random days", fontsize=12)
+ax[1].text(19, 100 * day_share.max() + 0.6,
+           f"last week: {day_share[days >= 17].sum():.0%} of a run's jumps\n(random days: {S0:.0%})",
+           ha="center", va="bottom", fontsize=13, fontweight="bold", color=RED)
 ax[1].set_xticks([2, 5, 10, 15, 17, 21])
-ax[1].set_xlabel("day of the 21-day option cycle (day 1 = roll, no jumps)")
-ax[1].set_ylabel("jumps, all runs")
-ax[1].set_title(f"(b) {last_week.mean():.0%} of jumps in the last week (red), {S0:.0%} expected")
-ax[1].legend(fontsize=8)
+ax[1].set_xlim(1.2, 21.8)
+ax[1].set_ylim(0, 100 * day_share.max() * 1.35)
+ax[1].set_xlabel("day of the 21-day option cycle (day 21 = expiry)")
+ax[1].set_ylabel("share of a run's jumps, %")
+ax[1].set_title(f"(b) jumps pile up just before expiry\nred: the last five days; {len(with_jumps)} runs with jumps",
+                fontsize=14, loc="left")
 
-fig.suptitle("Figure 5. H3: price jumps of the short put book", fontsize=10)
 fig.tight_layout()
-fig.savefig(ROOT / "figures" / "fig5_h3.png", dpi=150)
+fig.savefig(ROOT / "figures" / "fig5_h3.png", dpi=200, facecolor=PAPER)
 print("saved figures/fig5_h3.png")
