@@ -1,5 +1,6 @@
 # Written with the help of Claude; checked and tested by the team.
 # Black-Scholes formulas for the option dealers (Lecture 7), with r = 0.
+# File purpose: Calculate Black-Scholes delta and gamma
 import numpy as np
 from scipy.special import ndtr
 
