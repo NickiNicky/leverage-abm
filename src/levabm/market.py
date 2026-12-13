@@ -11,6 +11,7 @@
 #     the upper branch has a root  <=>  F(p_hi) <= 0.
 # A branch disappears exactly when F at its edge changes sign; there
 # F' = 0, the turning point required by H3.
+# File purpose: Clear the market and track stable price branches
 import numpy as np
 from scipy.optimize import brentq
 
