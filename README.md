@@ -91,3 +91,14 @@ did not agree with.
 ## References
 
 The papers we use are listed in the hypotheses document and in the report.
+
+## Folder guides
+
+- [Input data](data/README.md)
+- [Simulation figures](figures/README.md)
+- [Research hypotheses](hypotheses/README.md)
+- [Colab notebook](notebooks/README.md)
+- [Simulation results](results/README.md)
+- [Analysis scripts](scripts/README.md)
+- [Market model](src/levabm/README.md)
+- [Model tests](tests/README.md)
