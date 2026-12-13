@@ -1,4 +1,5 @@
 # Written with the help of Claude; checked and tested by the team.
+# File purpose: Test GJR-GARCH estimation and asymmetry
 import numpy as np
 
 from levabm import gjr
