@@ -4,6 +4,7 @@
 # baseline configuration (short puts, g0), match six facts of the S&P 500.
 # The leverage effect is not a target. Calibration seeds are never used in experiments.
 # Reads results/real_facts.json, writes results/calibration.json and results/calibration_grid.csv
+# File purpose: Calibrate the market model by simulated moments
 import json
 import sys
 import time
