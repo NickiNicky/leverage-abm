@@ -2,6 +2,7 @@
 # Figure 8, descriptive: the mirror image of H2. After a fall or a rise of a given size today, how much bigger
 # tomorrow's move is with short puts and with short calls than in the same market without dealers.
 # Reruns the paired runs of H1 and H2 (seeds 1-50); writes figures/fig8_mirror.png
+# File purpose: Plot next-day movements under put and call hedging
 import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
