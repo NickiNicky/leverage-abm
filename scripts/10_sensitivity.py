@@ -3,6 +3,7 @@
 # and puts 5% and 15% out of the money. 30 paired seeds per setting. Descriptive, not in Holm.
 # Reads results/calibration.json, writes results/sensitivity_runs.csv, results/sensitivity.json
 # and figures/fig6_sensitivity.png
+# File purpose: Test sensitivity to herding and put strikes
 import json
 import sys
 import time
