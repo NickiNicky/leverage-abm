@@ -1,4 +1,5 @@
 # Written with the help of Claude; checked and tested by the team.
+# File purpose: Test Black-Scholes option formulas
 import numpy as np
 import pytest
 
