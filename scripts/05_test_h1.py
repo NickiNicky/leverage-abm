@@ -2,6 +2,7 @@
 # H1: short out-of-the-money puts make the leverage effect L = Corr(r_t, |r_{t+1}|) stronger.
 # The tests fixed in hypotheses.pdf, Section 4.
 # Reads results/paired_runs.csv, writes results/h1.json and figures/fig3_h1.png
+# File purpose: Test the leverage effect of short put hedging
 import json
 from pathlib import Path
 
