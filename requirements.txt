@@ -4,3 +4,5 @@ pandas
 matplotlib
 pytest
 yfinance
+
+# Python dependencies for running and testing the simulations.
