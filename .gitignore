@@ -6,3 +6,5 @@ __pycache__/
 *.fls
 *.fdb_latexmk
 *.out
+
+# Ignore generated Python and LaTeX files.
