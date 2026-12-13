@@ -1,5 +1,6 @@
 # Written with the help of Claude; checked and tested by the team.
 # One run of the model: the daily loop of Lecture 11, Section 11.2.
+# File purpose: Run the daily agent-based market simulation
 from dataclasses import dataclass, replace
 
 import numpy as np
