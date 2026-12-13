@@ -4,6 +4,7 @@
 #   sigma_t^2 = omega + (alpha + gamma * 1{e_{t-1} < 0}) e_{t-1}^2 + beta sigma_{t-1}^2
 # gamma > 0: a fall raises tomorrow's variance more than a rise of the same size.
 # Estimated by maximum likelihood (hypotheses.pdf, H2). Written for this project.
+# File purpose: Estimate GJR-GARCH volatility asymmetry
 import numpy as np
 from scipy.optimize import minimize
 from scipy.signal import lfilter
