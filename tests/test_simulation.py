@@ -1,4 +1,5 @@
 # Written with the help of Claude; checked and tested by the team.
+# File purpose: Test simulation output and matched shocks
 import numpy as np
 
 from levabm.simulation import Params, simulate
