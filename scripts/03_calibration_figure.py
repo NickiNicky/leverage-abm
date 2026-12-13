@@ -2,6 +2,7 @@
 # Figure 2: the calibrated model next to the S&P 500 (the stylized facts it reproduces).
 # Uses the calibration seeds only, never the experiment seeds.
 # Reads results/calibration.json and the data, writes figures/fig2_calibration.png
+# File purpose: Plot the model calibration against S&P 500 data
 import json
 import sys
 from pathlib import Path
