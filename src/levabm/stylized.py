@@ -1,6 +1,7 @@
 # Written with the help of Claude; checked and tested by the team.
 # Statistics of a return series (Lecture 11, Section 11.6, Table 5).
 # Each one turns a run into a single number, so one run is one observation.
+# File purpose: Measure volatility, return tails, and leverage effects
 import numpy as np
 
 DAYS_PER_YEAR = 252
