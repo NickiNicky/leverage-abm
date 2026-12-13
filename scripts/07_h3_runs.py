@@ -3,6 +3,7 @@
 # 30 runs each, with different seeds for each g, so that the runs are independent.
 # Runs with jumps are repeated with 100 and 200 steps to check the jump dates.
 # Reads results/calibration.json, writes results/h3_runs.csv and results/h3_jumps.csv
+# File purpose: Simulate price jumps across dealer book sizes
 import json
 import sys
 import time
