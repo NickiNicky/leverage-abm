@@ -2,6 +2,7 @@
 # The paired runs of H1 and H2: the same 50 experiment seeds for three books
 # (no dealers, short puts, short calls), so the three runs of a seed see the same shocks.
 # Reads results/calibration.json, writes results/paired_runs.csv (one row per run)
+# File purpose: Run matched simulations with and without dealers
 import json
 import sys
 import time
