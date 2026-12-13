@@ -1,4 +1,5 @@
 # Written with the help of Claude; checked and tested by the team.
+# File purpose: Test return statistics and leverage measures
 import numpy as np
 import pytest
 
