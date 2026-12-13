@@ -2,6 +2,7 @@
 # Daily closes of the S&P 500 index (^GSPC) from Yahoo Finance,
 # 3 January 2007 to 31 March 2016, the sample of Lecture 11, Table 5.
 # Writes data/sp500_2007_2016.csv; if the file is already there (it is in the repository), does nothing
+# File purpose: Download daily S&P 500 prices
 import sys
 from pathlib import Path
 
