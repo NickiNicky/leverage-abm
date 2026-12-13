@@ -3,6 +3,7 @@
 # (a) how the next day's move depends on the distance to the put strike, with and without dealers;
 # (b) how strong the feedback g0 * S * Gamma is for the put book and the call book.
 # Reruns the paired runs of H1 and H2 (seeds 1-50); writes figures/fig7_mechanism.png
+# File purpose: Plot hedging feedback near the put strike
 import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
